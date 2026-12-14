@@ -33,6 +33,25 @@ history = deque(maxlen=60)
 if SIMULATION_MODE:
     history.append({"time": datetime.now().strftime("%H:%M:%S"), "moisture": 58})
 
+_worker_started = False
+_worker_start_lock = threading.Lock()
+
+
+def start_background_worker():
+    """Start one telemetry worker per application process (also under Gunicorn)."""
+    global _worker_started
+    with _worker_start_lock:
+        if _worker_started:
+            return
+        worker = simulation_worker if SIMULATION_MODE else serial_reader
+        threading.Thread(target=worker, daemon=True, name="watering-background-worker").start()
+        _worker_started = True
+
+
+@app.before_request
+def ensure_background_worker():
+    start_background_worker()
+
 
 def send_command(command):
     try:
@@ -191,7 +210,6 @@ def api_ports():
 
 
 if __name__ == "__main__":
-    worker = simulation_worker if SIMULATION_MODE else serial_reader
-    threading.Thread(target=worker, daemon=True, name="watering-background-worker").start()
+    start_background_worker()
     app.run(host=os.getenv("FLASK_HOST", "127.0.0.1"),
             port=int(os.getenv("FLASK_PORT", "5000")), debug=False)
