@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Monitor soil moisture and control an Arduino smart watering system.">
+  <title>Smart Garden | Plant Watering System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<main class="shell">
+  <header class="topbar">
+    <div class="brand-mark">🌱</div>
+    <div><p class="eyebrow">SMART IRRIGATION</p><h1>Smart Garden</h1></div>
+    <div class="connection" id="connection"><span class="dot"></span><span id="connectionText">Connecting…</span></div>
+  </header>
+  <section class="intro">
+    <div><p class="eyebrow">PLANT HEALTH OVERVIEW</p><h2>Give your plants the care they need.</h2><p class="muted">Live readings and watering controls from your Arduino device.</p></div>
+    <div class="plant-art" aria-hidden="true">🪴</div>
+  </section>
+  <section class="metrics">
+    <article class="metric-card">
+      <div class="metric-head"><span>Soil moisture</span><span>💧</span></div>
+      <div class="metric-value"><span id="moistureValue">--</span><small>%</small></div>
+      <div class="meter"><div id="moistureBar"></div></div>
+      <p class="metric-note" id="moistureNote">Waiting for sensor data</p>
+    </article>
+    <article class="metric-card">
+      <div class="metric-head"><span>Temperature</span><span>🌡️</span></div>
+      <div class="metric-value"><span id="temperatureValue">--</span><small>°C</small></div>
+      <p class="metric-note">DHT11 sensor</p>
+    </article>
+    <article class="metric-card">
+      <div class="metric-head"><span>Water pump</span><span>🚿</span></div>
+      <div class="metric-value status-value" id="pumpValue">OFF</div>
+      <p class="metric-note">Pump status</p>
+    </article>
+  </section>
+  <section class="content-grid">
+    <article class="panel">
+      <div class="panel-heading"><div><p class="eyebrow">HISTORY</p><h3>Soil moisture trend</h3></div><span class="live-label"><span class="dot"></span> LIVE</span></div>
+      <div class="chart-wrap"><canvas id="moistureChart" aria-label="Soil moisture history chart"></canvas></div>
+      <p class="metric-note">Latest sensor readings received by this browser.</p>
+    </article>
+    <article class="panel controls-panel">
+      <p class="eyebrow">SYSTEM CONTROL</p><h3>Watering settings</h3>
+      <div class="mode-row"><button class="mode-button active" id="autoButton" type="button">AUTO MODE</button><button class="mode-button" id="manualButton" type="button">MANUAL</button></div>
+      <div class="pump-control">
+        <div><strong>Water pump</strong><p class="metric-note">Manual mode is required.</p></div>
+        <div class="pump-buttons"><button class="action-button" id="pumpOnButton" type="button" disabled>Turn on</button><button class="action-button secondary" id="pumpOffButton" type="button" disabled>Turn off</button></div>
+      </div>
+      <div class="threshold"><span>Automatic watering threshold</span><strong>40%</strong></div>
+      <p class="metric-note">In AUTO mode, the pump runs below 40% soil moisture.</p>
+      <div class="notice" id="notice" role="status">Waiting for Arduino connection.</div>
+    </article>
+  </section>
+  <footer><span>Smart Plant Watering System</span><span id="lastUpdated">Last update: —</span></footer>
+</main>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
